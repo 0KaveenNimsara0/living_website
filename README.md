@@ -167,14 +167,20 @@ To add or modify projects, edit [`src/data/projects.ts`](src/data/projects.ts). 
 
 Because FORMA uses client-side routing (`react-router-dom`), ensure all routes fallback to `index.html`.
 
-### GitHub Pages (Automated via GitHub Actions)
+### GitHub Pages Deployment Options
 
+#### Option A: Manual deployment using `gh-pages` (One command)
+```bash
+npm run deploy
+```
+This builds the latest static files into `./dist` and pushes them directly to the `gh-pages` branch on your GitHub repository.
+
+#### Option B: Automated via GitHub Actions
 This repository includes a pre-configured workflow in `.github/workflows/deploy.yml`:
-
 1. Push your repository to GitHub (`main` branch).
 2. Go to **Settings** > **Pages** in your GitHub repository.
 3. Under **Build and deployment** > **Source**, choose **GitHub Actions**.
-4. The workflow will automatically build and deploy your site to `https://<your-username>.github.io/forma-architecture/`.
+4. The workflow will automatically build and deploy your site to `https://0kaveennimsara0.github.io/living_website/`.
 
 ### Vercel (`vercel.json`)
 ```json
