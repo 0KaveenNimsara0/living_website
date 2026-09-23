@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="6" fill="#121316"/>
+  <!-- Minimalist architectural geometric monogram for FORMA -->
+  <path d="M7 8h18v3.5H11.5v4H21v3.5h-9.5V24H7V8z" fill="#fcfbf9"/>
+  <!-- Powder blue accent dot representing modern living / precision -->
+  <circle cx="23.5" cy="22.5" r="2" fill="#8ca8bd"/>
+</svg>
