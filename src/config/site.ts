@@ -29,7 +29,8 @@ export const siteConfig = {
     { label: 'Monocle Profile', href: '#' },
   ],
   openSource: {
-    githubRepoUrl: 'https://github.com/your-username/forma-architecture',
+    liveDemoUrl: 'https://0kaveennimsara0.github.io/living_website/',
+    githubRepoUrl: 'https://github.com/0KaveenNimsara0/living_website',
     license: 'MIT',
   },
 }

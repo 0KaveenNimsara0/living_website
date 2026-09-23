@@ -5,6 +5,8 @@ import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Base path matching your GitHub repository name: living_website
+  base: '/living_website/',
   plugins: [
     react(),
     tailwindcss(),
