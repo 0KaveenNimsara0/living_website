@@ -1,7 +1,9 @@
 import React, { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Search, SlidersHorizontal } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { projects, type Project } from '@/data/projects'
+import { Reveal } from '@/components/ui/Reveal'
 
 type CategoryFilter = 'All' | 'Residential' | 'Cultural' | 'Interior' | 'Pavilion'
 
@@ -27,7 +29,7 @@ export const Projects: React.FC = () => {
       {/* Header Banner */}
       <section className="pt-16 sm:pt-24 pb-14 bg-[#dce5eb] border-b border-[#121316]/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="max-w-3xl space-y-4">
+          <Reveal direction="up" className="max-w-3xl space-y-4">
             <span className="text-xs uppercase tracking-widest text-[#7d848f] font-semibold block">
               Architectural Archive
             </span>
@@ -37,10 +39,10 @@ export const Projects: React.FC = () => {
             <p className="text-base sm:text-lg text-[#4b515a] leading-relaxed">
               A curated index of monolithic dwellings, cultural pavilions, and quiet interiors realized between 2022 and 2024.
             </p>
-          </div>
+          </Reveal>
 
           {/* Interactive Filter and Search Bar */}
-          <div className="mt-12 flex flex-col md:flex-row md:items-center justify-between gap-6 pt-8 border-t border-[#121316]/10">
+          <Reveal direction="up" delay={0.15} className="mt-12 flex flex-col md:flex-row md:items-center justify-between gap-6 pt-8 border-t border-[#121316]/10">
             {/* Category Pills */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-[#7d848f] uppercase tracking-wider mr-2 hidden sm:inline-block flex items-center gap-1">
@@ -49,18 +51,20 @@ export const Projects: React.FC = () => {
               {categories.map((cat) => {
                 const isActive = selectedCategory === cat
                 return (
-                  <button
+                  <motion.button
                     key={cat}
                     type="button"
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all ${
+                    className={`px-4 py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-colors ${
                       isActive
                         ? 'bg-[#121316] text-[#fcfbf9] shadow-sm'
                         : 'bg-[#fcfbf9]/70 text-[#121316]/70 hover:bg-[#fcfbf9] hover:text-[#121316]'
                     }`}
                   >
                     {cat}
-                  </button>
+                  </motion.button>
                 )
               })}
             </div>
@@ -76,7 +80,7 @@ export const Projects: React.FC = () => {
               />
               <Search className="w-3.5 h-3.5 text-[#7d848f] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -84,7 +88,11 @@ export const Projects: React.FC = () => {
       <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-16">
         {filteredProjects.length === 0 ? (
           /* Useful Empty State */
-          <div className="bg-[#fcfbf9] rounded-3xl border border-[#121316]/10 p-16 text-center max-w-lg mx-auto space-y-4 my-12">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-[#fcfbf9] rounded-3xl border border-[#121316]/10 p-16 text-center max-w-lg mx-auto space-y-4 my-12"
+          >
             <h3 className="font-display text-2xl font-bold text-[#121316]">
               No Projects Matched Your Search
             </h3>
@@ -101,46 +109,59 @@ export const Projects: React.FC = () => {
             >
               Reset Filters
             </button>
-          </div>
+          </motion.div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-            {filteredProjects.map((project: Project) => (
-              <article key={project.slug} className="group flex flex-col">
-                <Link to={`/projects/${project.slug}`} className="block flex-1">
-                  {/* Image container */}
-                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#121316] shadow-sm mb-5">
-                    <img
-                      src={project.coverImage}
-                      alt={project.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                      loading="lazy"
-                    />
-                    <div className="absolute top-4 left-4 bg-[#fcfbf9]/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase text-[#121316]">
-                      {project.category}
+          <motion.div
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10"
+          >
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.map((project: Project, idx: number) => (
+                <motion.article
+                  key={project.slug}
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  className="group flex flex-col"
+                >
+                  <Link to={`/projects/${project.slug}`} className="block flex-1">
+                    {/* Image container */}
+                    <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#121316] shadow-sm mb-5">
+                      <img
+                        src={project.coverImage}
+                        alt={project.title}
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                        loading="lazy"
+                      />
+                      <div className="absolute top-4 left-4 bg-[#fcfbf9]/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase text-[#121316]">
+                        {project.category}
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Metadata */}
-                  <div className="space-y-1">
-                    <div className="flex items-center justify-between">
-                      <h2 className="font-display text-xl font-bold text-[#121316] group-hover:text-[#2c4a63] transition-colors">
-                        {project.title}
-                      </h2>
-                      <span className="w-7 h-7 rounded-full border border-[#121316]/20 flex items-center justify-center text-[#121316] group-hover:bg-[#121316] group-hover:text-white transition-colors">
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </span>
+                    {/* Metadata */}
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <h2 className="font-display text-xl font-bold text-[#121316] group-hover:text-[#2c4a63] transition-colors">
+                          {project.title}
+                        </h2>
+                        <span className="w-7 h-7 rounded-full border border-[#121316]/20 flex items-center justify-center text-[#121316] group-hover:bg-[#121316] group-hover:text-white transition-colors">
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                      <p className="text-xs uppercase tracking-wider text-[#7d848f] font-medium">
+                        {project.location} &bull; {project.year}
+                      </p>
+                      <p className="text-xs text-[#4b515a] line-clamp-2 pt-1 leading-relaxed">
+                        {project.subtitle}
+                      </p>
                     </div>
-                    <p className="text-xs uppercase tracking-wider text-[#7d848f] font-medium">
-                      {project.location} &bull; {project.year}
-                    </p>
-                    <p className="text-xs text-[#4b515a] line-clamp-2 pt-1 leading-relaxed">
-                      {project.subtitle}
-                    </p>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
+                  </Link>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </motion.div>
         )}
       </section>
     </div>

@@ -1,7 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { studioPrinciples, studioServices } from '@/data/studio'
+import { motion } from 'framer-motion'
+import { studioPrinciples } from '@/data/studio'
+import { Reveal } from '@/components/ui/Reveal'
 
 export const Studio: React.FC = () => {
   return (
@@ -9,7 +11,7 @@ export const Studio: React.FC = () => {
       {/* Studio Header */}
       <section className="pt-16 sm:pt-24 pb-16 bg-[#dce5eb] border-b border-[#121316]/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="max-w-4xl space-y-6">
+          <Reveal direction="up" className="max-w-4xl space-y-6">
             <span className="text-xs uppercase tracking-widest text-[#7d848f] font-semibold block">
               Monograph & Practice
             </span>
@@ -19,22 +21,22 @@ export const Studio: React.FC = () => {
             <p className="text-xl sm:text-2xl text-[#4b515a] font-normal leading-relaxed">
               FORMA is an architectural studio based in Zurich. We operate at the intersection of monolithic structural clarity, vernacular Swiss craft, and sensitive ecological adaptation.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Large Hero Composition */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 -mt-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-8 rounded-3xl overflow-hidden bg-[#121316] shadow-xl min-h-[420px] sm:min-h-[500px]">
+          <Reveal direction="up" delay={0.1} className="lg:col-span-8 rounded-3xl overflow-hidden bg-[#121316] shadow-xl min-h-[420px] sm:min-h-[500px]">
             <img
               src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
               alt="FORMA studio interior and architectural library"
               className="w-full h-full object-cover"
               loading="eager"
             />
-          </div>
-          <div className="lg:col-span-4 rounded-3xl bg-[#fcfbf9] p-8 sm:p-10 border border-[#121316]/10 flex flex-col justify-between space-y-8">
+          </Reveal>
+          <Reveal direction="up" delay={0.2} className="lg:col-span-4 rounded-3xl bg-[#fcfbf9] p-8 sm:p-10 border border-[#121316]/10 flex flex-col justify-between space-y-8">
             <div className="space-y-4">
               <span className="text-xs uppercase tracking-widest text-[#7d848f] font-semibold block">
                 Practice Profile
@@ -51,14 +53,14 @@ export const Studio: React.FC = () => {
               <p><strong className="text-[#121316]">Founded:</strong> 2018 in Zurich, Switzerland</p>
               <p><strong className="text-[#121316]">Focus:</strong> Residential, Atelier & Cultural Pavilions</p>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Design Principles Grid */}
       <section className="py-24 sm:py-32 bg-[#fcfbf9] border-t border-b border-[#121316]/10 mt-24">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="max-w-3xl mb-16">
+          <Reveal direction="up" className="max-w-3xl mb-16">
             <span className="text-xs uppercase tracking-widest text-[#7d848f] font-semibold block mb-2">
               Theoretical Foundation
             </span>
@@ -68,13 +70,15 @@ export const Studio: React.FC = () => {
             <p className="text-base text-[#4b515a] mt-3">
               Four fundamental tenets guide every model cast, wall detail, and landscape intervention.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            {studioPrinciples.map((principle) => (
-              <div
+            {studioPrinciples.map((principle: any, idx: number) => (
+              <Reveal
                 key={principle.number}
-                className="p-8 sm:p-10 rounded-2xl bg-[#f4f3ef] border border-[#121316]/5 space-y-4"
+                direction="up"
+                delay={idx * 0.1}
+                className="p-8 sm:p-10 rounded-2xl bg-[#f4f3ef] border border-[#121316]/5 space-y-4 hover:border-[#121316]/20 hover:shadow-sm transition-all"
               >
                 <span className="font-display text-3xl font-bold text-[#7d848f]">
                   {principle.number}
@@ -85,7 +89,7 @@ export const Studio: React.FC = () => {
                 <p className="text-sm sm:text-base text-[#4b515a] leading-relaxed">
                   {principle.description}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -95,7 +99,7 @@ export const Studio: React.FC = () => {
       <section className="py-24 sm:py-32 bg-[#dce5eb]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
+            <Reveal direction="right" className="lg:col-span-6 space-y-6">
               <span className="text-xs uppercase tracking-widest text-[#7d848f] font-semibold block">
                 Physical Research
               </span>
@@ -111,31 +115,31 @@ export const Studio: React.FC = () => {
               <div className="pt-4">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#121316] text-[#fcfbf9] text-xs uppercase tracking-wider font-semibold hover:bg-[#2c4a63] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#121316] text-[#fcfbf9] text-xs uppercase tracking-wider font-semibold hover:bg-[#2c4a63] transition-all hover:scale-105"
                 >
                   <span>Initiate Commission Dialogue</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-              <div className="rounded-2xl overflow-hidden aspect-[4/5] shadow-lg">
+              <Reveal direction="up" delay={0.1} className="rounded-2xl overflow-hidden aspect-[4/5] shadow-lg group">
                 <img
                   src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80"
                   alt="Raw stone and timber tactile joinery"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-700 ease-out"
                   loading="lazy"
                 />
-              </div>
-              <div className="rounded-2xl overflow-hidden aspect-[4/5] shadow-lg mt-8">
+              </Reveal>
+              <Reveal direction="up" delay={0.25} className="rounded-2xl overflow-hidden aspect-[4/5] shadow-lg mt-8 group">
                 <img
                   src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
                   alt="Reflective pool and concrete architecture"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-700 ease-out"
                   loading="lazy"
                 />
-              </div>
+              </Reveal>
             </div>
           </div>
         </div>

@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { ArrowUpRight, Check, AlertCircle, Clock, Mail, Phone, MapPin } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { siteConfig } from '@/config/site'
+import { Reveal } from '@/components/ui/Reveal'
 
 interface FormData {
   name: string
@@ -38,7 +40,6 @@ export const Contact: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
-    // Basic validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus('error')
       setErrorMessage('Please fill in your name, email address, and project brief.')
@@ -54,7 +55,6 @@ export const Contact: React.FC = () => {
     setStatus('submitting')
     setErrorMessage('')
 
-    // Simulated transmission
     setTimeout(() => {
       setStatus('success')
     }, 1200)
@@ -65,7 +65,7 @@ export const Contact: React.FC = () => {
       {/* Header */}
       <section className="pt-16 sm:pt-24 pb-16 bg-[#dce5eb] border-b border-[#121316]/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="max-w-3xl space-y-4">
+          <Reveal direction="up" className="max-w-3xl space-y-4">
             <span className="text-xs uppercase tracking-widest text-[#7d848f] font-semibold block">
               Inquiries & Commissions
             </span>
@@ -75,7 +75,7 @@ export const Contact: React.FC = () => {
             <p className="text-base sm:text-lg text-[#4b515a] leading-relaxed">
               We undertake a limited number of commissions each year to ensure personal partner immersion in every detail.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -84,7 +84,7 @@ export const Contact: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Contact Details & Atelier Context */}
           <div className="lg:col-span-5 space-y-10">
-            <div className="bg-[#fcfbf9] rounded-2xl p-8 border border-[#121316]/10 space-y-6">
+            <Reveal direction="right" className="bg-[#fcfbf9] rounded-2xl p-8 border border-[#121316]/10 space-y-6">
               <h3 className="font-display text-2xl font-bold text-[#121316]">
                 Zurich Atelier
               </h3>
@@ -121,24 +121,29 @@ export const Contact: React.FC = () => {
                   <span className="text-xs text-[#7d848f]">{siteConfig.contact.hours}</span>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Note on demonstration status */}
-            <div className="p-6 rounded-2xl bg-[#eaf0f4] border border-[#121316]/10 text-xs text-[#4b515a] space-y-2">
+            <Reveal direction="right" delay={0.15} className="p-6 rounded-2xl bg-[#eaf0f4] border border-[#121316]/10 text-xs text-[#4b515a] space-y-2">
               <span className="font-semibold uppercase tracking-wider text-[#121316] block">
                 Frontend Demonstration Notice
               </span>
               <p>
                 This form operates purely in the browser. Inquiries are simulated and will not transmit real network requests or store private client data.
               </p>
-            </div>
+            </Reveal>
           </div>
 
           {/* Accessible Commission Inquiry Form */}
-          <div className="lg:col-span-7">
+          <Reveal direction="left" delay={0.1} className="lg:col-span-7">
             <div className="bg-[#fcfbf9] rounded-3xl p-8 sm:p-12 border border-[#121316]/10 shadow-sm">
               {status === 'success' ? (
-                <div className="py-12 text-center space-y-6 animate-in fade-in duration-300">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4 }}
+                  className="py-12 text-center space-y-6"
+                >
                   <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto">
                     <Check className="w-8 h-8" />
                   </div>
@@ -168,7 +173,7 @@ export const Contact: React.FC = () => {
                       Submit Another Inquiry
                     </button>
                   </div>
-                </div>
+                </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                   <h3 className="font-display text-2xl font-bold text-[#121316]">
@@ -176,14 +181,17 @@ export const Contact: React.FC = () => {
                   </h3>
 
                   {status === 'error' && (
-                    <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2"
+                    >
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       <span>{errorMessage}</span>
-                    </div>
+                    </motion.div>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    {/* Full Name */}
                     <div className="space-y-2">
                       <label htmlFor="name" className="text-xs uppercase tracking-wider font-semibold text-[#121316]">
                         Full Name *
@@ -200,7 +208,6 @@ export const Contact: React.FC = () => {
                       />
                     </div>
 
-                    {/* Email */}
                     <div className="space-y-2">
                       <label htmlFor="email" className="text-xs uppercase tracking-wider font-semibold text-[#121316]">
                         Email Address *
@@ -219,7 +226,6 @@ export const Contact: React.FC = () => {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    {/* Project Type */}
                     <div className="space-y-2">
                       <label htmlFor="projectType" className="text-xs uppercase tracking-wider font-semibold text-[#121316]">
                         Project Typology
@@ -239,7 +245,6 @@ export const Contact: React.FC = () => {
                       </select>
                     </div>
 
-                    {/* Site Location */}
                     <div className="space-y-2">
                       <label htmlFor="location" className="text-xs uppercase tracking-wider font-semibold text-[#121316]">
                         Site Location / Country
@@ -257,7 +262,6 @@ export const Contact: React.FC = () => {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    {/* Budget Range */}
                     <div className="space-y-2">
                       <label htmlFor="budgetRange" className="text-xs uppercase tracking-wider font-semibold text-[#121316]">
                         Estimated Budget (Optional)
@@ -277,7 +281,6 @@ export const Contact: React.FC = () => {
                       </select>
                     </div>
 
-                    {/* Timeline */}
                     <div className="space-y-2">
                       <label htmlFor="timeline" className="text-xs uppercase tracking-wider font-semibold text-[#121316]">
                         Target Realization Timeline
@@ -297,7 +300,6 @@ export const Contact: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Message */}
                   <div className="space-y-2">
                     <label htmlFor="message" className="text-xs uppercase tracking-wider font-semibold text-[#121316]">
                       Project Narrative & Intent *
@@ -315,8 +317,10 @@ export const Contact: React.FC = () => {
                   </div>
 
                   <div className="pt-2">
-                    <button
+                    <motion.button
                       type="submit"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
                       disabled={status === 'submitting'}
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#121316] text-[#fcfbf9] text-xs uppercase tracking-wider font-semibold hover:bg-[#2c4a63] transition-colors disabled:opacity-60 shadow-md"
                     >
@@ -328,12 +332,12 @@ export const Contact: React.FC = () => {
                           <ArrowUpRight className="w-4 h-4" />
                         </>
                       )}
-                    </button>
+                    </motion.button>
                   </div>
                 </form>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
