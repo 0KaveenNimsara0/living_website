@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-powder-blue: #dce5eb;
+    --color-powder-soft: #eaf0f4;
+    --color-surface-warm: #fcfbf9;
+    --color-surface-pure: #ffffff;
+    --color-surface-muted: #f4f3ef;
+    --color-ink-primary: #121316;
+    --color-ink-secondary: #4b515a;
+    --color-ink-muted: #7d848f;
+    --color-border-fine: #e1e3e7;
+    --color-border-subtle: rgba(18, 19, 22, 0.08);
+    --color-accent-blue: #2c4a63;
+    --color-accent-blue-soft: #e2ebf2;
+    --color-accent-blue-muted: #536f86;
+  }
+
+  body {
+    background-color: var(--color-powder-blue);
+    color: var(--color-ink-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    border: none;
+    text-align: left;
+  }
+
+  ::selection {
+    background-color: #121316;
+    color: #ffffff;
+  }
+}
+
+/* Custom architectural utilities */
+.font-display {
+  font-family: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle architectural borders and grain */
+.border-subtle {
+  border-color: rgba(18, 19, 22, 0.08);
+}
+
+.fine-separator {
+  height: 1px;
+  background-color: rgba(18, 19, 22, 0.1);
+  width: 100%;
+}
